@@ -1,11 +1,11 @@
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, type ChangeEvent } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { DoctorRegistration } from '../components/DoctorRegistration';
-import { saveFormData, getFormData, clearFormData, markRegistrationComplete, checkRegistrationStatus, FileMetadata, FormDataRecord } from '../services/indexedDB';
+import { saveFormData, getFormData, clearFormData, markRegistrationComplete, checkRegistrationStatus, FileMetadata } from '../services/indexedDB';
 import { calculateSHA256, isValidFileSize, isValidFileType, formatFileSize, formatTimestamp } from '../utils/fileUtils';
 import { submitRegistration } from '../services/api';
 // Define form validation schema with Zod
@@ -71,7 +71,7 @@ export function Registration() {
     };
     loadSavedData();
   }, [user, methods]);
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>, fieldName: string) => {
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>, fieldName: string) => {
     const file = event.target.files?.[0];
     if (!file) return;
     // Validate file type and size

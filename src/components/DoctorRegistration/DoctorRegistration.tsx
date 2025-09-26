@@ -1,6 +1,5 @@
-import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Calendar, User, GraduationCap, FileText, Car, Mail, Phone, MapPin } from 'lucide-react';
+import { User, GraduationCap, FileText, Car, Mail, Phone, MapPin } from 'lucide-react';
 interface DoctorFormData {
   // Identificação
   nome: string;
@@ -53,7 +52,7 @@ export function DoctorRegistration({
     // Aqui você implementaria o envio dos dados
   };
   const documentosNecessarios = ['CNH, CPF, OU RG', 'FOTO 3X4 ATUALIZADA', 'COMPROVANTE DE ENDEREÇO', 'CARTÃO DO SUS', 'Carteira de identidade frente e verso', 'Carteira CRM frente/verso', 'Título de Eleitor frente/verso', 'Diploma medicina', 'Certidão de Casamento (se casado)', 'Comprovante de endereço', 'PIS / Carteira de trabalho', 'Certificado de residência médica OU declaração de residência médica EM CURSO', 'Certificado de especialidade/pós graduação', 'Certificados de cursos diversos (ACLS, ATLS, PALS ou qualquer outro)', 'Currículo atualizado'];
-  return <div className="min-h-screen bg-gray-50 py-8 px-4">
+  return <div data-id={dataId} className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="bg-white rounded-lg shadow-lg overflow-hidden">
           {/* Header */}

@@ -1,41 +1,12 @@
-import React, { useEffect, createElement } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 export function Login() {
   const {
     isAuthenticated,
     login,
-    isLoading
+    isLoading,
+    error
   } = useAuth();
-  useEffect(() => {
-    // Load Google API
-    const loadGoogleAPI = () => {
-      try {
-        const script = document.createElement('script');
-        script.src = 'https://apis.google.com/js/platform.js';
-        script.async = true;
-        script.defer = true;
-        script.onload = initGoogleAuth;
-        script.onerror = () => console.error('Failed to load Google API script');
-        document.body.appendChild(script);
-      } catch (error) {
-        console.error('Error loading Google API:', error);
-      }
-    };
-    const initGoogleAuth = () => {
-      try {
-        window.gapi.load('auth2', () => {
-          window.gapi.auth2.init({
-            client_id: 'YOUR_GOOGLE_CLIENT_ID',
-            scope: 'openid email profile'
-          }).then(() => console.log('Google Auth initialized successfully'), (error: any) => console.error('Error initializing Google Auth:', error));
-        });
-      } catch (error) {
-        console.error('Error initializing Google Auth:', error);
-      }
-    };
-    loadGoogleAPI();
-  }, []);
   if (isLoading) {
     return <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="p-8 text-center">
@@ -58,7 +29,8 @@ export function Login() {
           </p>
         </div>
         <div className="space-y-6">
-          <button onClick={login} className="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+          {error && <p className="text-sm text-red-600 text-center">{error}</p>}
+          <button onClick={login} disabled={isLoading} className="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-md shadow-sm bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
             <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />

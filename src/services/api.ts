@@ -1,4 +1,4 @@
-import { FormDataRecord, FileMetadata } from './indexedDB';
+import { FileMetadata } from './indexedDB';
 interface SubmitResponse {
   success: boolean;
   message: string;
